@@ -36,7 +36,7 @@ export default defineConfig(({ mode }) => {
                 // build types in dist/types
                 dts({
                     tsconfigPath: "./tsconfig.lib.json",
-                    outDir: "./dist/types",
+                    outDirs: "./dist/types",
                     entryRoot: "src/plugins",
                     include: ["src/plugins/theme.ts"],
                 }),
