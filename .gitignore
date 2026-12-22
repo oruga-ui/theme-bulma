@@ -8,3 +8,9 @@ dist-ssr
 .idea
 *.tgz
 .npmrc
+
+# AI files
+CLAUDE.md
+AGENTS.md
+.devcontainer
+.claude
