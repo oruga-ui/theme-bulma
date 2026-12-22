@@ -5,6 +5,10 @@
 .autocomplete {
     @include mixins.unselectable;
 
+    &:has(.is-expanded) {
+        width: 100%;
+    }
+
     .dropdown-item {
         width: 100%;
         white-space: nowrap;
