@@ -119,7 +119,7 @@ $custom-colors: (
     // Add the standard Oruga secondary variant
     "secondary": $dark-grey,
     // If you want to add additional custom colors to the colors map add them here
-    "tertiary": $red
+    "tertiary": $red,
 );
 
 // Pass any Bulma variables you'd like to override here
