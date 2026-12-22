@@ -22,7 +22,7 @@ function generate(version: string): string {
 export default defineConfig(({ mode }) => {
     if (mode === "development") {
         return {
-            root: __dirname,
+            root: import.meta.dirname,
             plugins: [vue()],
             resolve: {
                 alias: {
@@ -60,7 +60,7 @@ export default defineConfig(({ mode }) => {
                 emptyOutDir: true,
                 copyPublicDir: false,
                 lib: {
-                    entry: resolve(__dirname, "src/build.ts"),
+                    entry: resolve(import.meta.dirname, "src/build.ts"),
                     name: "OrugaThemeBulma",
                     fileName: "theme",
                     cssFileName: "theme",
