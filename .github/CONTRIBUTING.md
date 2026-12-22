@@ -47,7 +47,7 @@ $ npm install
 ### Link the main repo locally
 
 To link the main Oruga packages locally, build both the `oruga` and the `examples` package in the Oruga repo.  
-Then run `npm run link ../oruga/packages/oruga ../oruga/packages/examples` in the theme repo to link the build output of the main Oruga packages.
+Then run `npm link ../oruga/packages/oruga ../oruga/packages/examples` in the theme repo to link the build output of the main Oruga packages.
 
 ## Common NPM scripts
 
@@ -72,5 +72,5 @@ To lint the code run:
 $ npm run lint
 
 # lint the css/scss code
-$ npm run lint:style
+$ npm run lint:stylelint
 ```
