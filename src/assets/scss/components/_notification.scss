@@ -11,6 +11,7 @@
     );
 
     display: inline-flex;
+    width: 100%;
 
     > .icon {
         margin-right: css.getVar("notification-icon-margin-right");
