@@ -5,6 +5,10 @@
         cursor: pointer;
     }
 
+    &.is-draggable .menu-item {
+        cursor: grab;
+    }
+
     .tree-item {
         &:not(&:has(.tree-toggle-icon)) {
             cursor: pointer;
@@ -32,6 +36,25 @@
                     "menu-item-background-l-delta": -10%,
                 )
             );
+        }
+
+        &.is-dragging > .menu-item {
+            opacity: 0.5;
+        }
+
+        // drop indicator, drawn as an inset shadow to avoid layout shifts
+        &.is-drop-target {
+            &[data-drop-position="before"] > .menu-item {
+                box-shadow: inset 0 2px 0 0 css.getVar("primary");
+            }
+
+            &[data-drop-position="after"] > .menu-item {
+                box-shadow: inset 0 -2px 0 0 css.getVar("primary");
+            }
+
+            &[data-drop-position="inside"] > .menu-item {
+                box-shadow: inset 0 0 0 2px css.getVar("primary");
+            }
         }
     }
 

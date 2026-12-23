@@ -290,6 +290,7 @@ const bulmaConfig: OrugaConfig = {
         thSortableClass: "is-sortable",
         thSortedClass: "is-current-sort",
         thSortIconClass: "sort-icon",
+        thSortPriorityClass: "sort-priority",
         thStickyClass: "is-sticky",
         tdStickyClass: "is-sticky",
         thCheckboxClass: "th-checkbox",
@@ -321,6 +322,8 @@ const bulmaConfig: OrugaConfig = {
     tooltip: {
         rootClass: "tooltip",
         contentClass: "tooltip-content",
+        contentVariantClass: "is-",
+        arrowClass: "tooltip-arrow",
         teleportClass: "is-teleported",
     },
     popover: {
@@ -484,6 +487,9 @@ const bulmaConfig: OrugaConfig = {
         itemSelectedClass: "is-active",
         itemDisabledClass: "is-disabled",
         subtreeClass: "submenu",
+        draggableClass: "is-draggable",
+        itemDraggingClass: "is-dragging",
+        itemDropTargetClass: "is-drop-target",
     },
     upload: {
         rootClass: "upload control",

@@ -228,10 +228,19 @@
             .multi-sort-cancel-icon {
                 position: absolute;
                 right: 0.5em;
+                display: inline-flex;
+                align-items: center;
             }
 
             .multi-sort-cancel-icon {
                 margin-left: 10px;
+            }
+
+            // sort position when sorted by multiple columns
+            .sort-priority {
+                font-size: 0.75em;
+                font-weight: css.getVar("weight-bold");
+                line-height: 1;
             }
 
             &.th-checkbox {

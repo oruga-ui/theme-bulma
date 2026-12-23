@@ -3,7 +3,104 @@
 @use "../utils/variables" as vars;
 @use "bulma/sass/utilities/css-variables" as css;
 
+// Supported placements as (block side, inline side) of the content relative to the trigger.
+// Oruga maps the `position` prop to the `data-position` attribute, e.g. "top" or "top,left".
+// Combined placements come last so they override the single side rules.
+$_positions: (
+    (null, "left"),
+    (null, "right"),
+    ("top", null),
+    ("bottom", null),
+    ("top", "left"),
+    ("top", "right"),
+    ("bottom", "left"),
+    ("bottom", "right")
+);
+
+@function _position-selector($block, $inline) {
+    $selector: "";
+    @if $block {
+        $selector: $selector + '[data-position*="#{$block}"]';
+    }
+    @if $inline {
+        $selector: $selector + '[data-position*="#{$inline}"]';
+    }
+
+    @return $selector;
+}
+
+// Places the arrow on the content edge that faces the trigger.
+@mixin _arrow-placement($block, $inline) {
+    $size: css.getVar("tooltip-arrow-size");
+
+    @if $block {
+        // arrow on the bottom or top edge
+        @if $block == "top" {
+            top: 100%;
+            bottom: auto;
+            border-color: currentcolor transparent transparent;
+            border-width: $size $size 0;
+            // no shadow on the edge that touches the content
+            clip-path: inset(0 -3px -3px);
+        } @else {
+            top: auto;
+            bottom: 100%;
+            border-color: transparent transparent currentcolor;
+            border-width: 0 $size $size;
+            clip-path: inset(-3px -3px 0);
+        }
+
+        // move the arrow to the corner next to the trigger
+        @if $inline == "left" {
+            right: $size;
+            left: auto;
+            transform: none;
+        } @else if $inline == "right" {
+            right: auto;
+            left: $size;
+            transform: none;
+        } @else {
+            right: auto;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+    } @else {
+        // arrow on the right or left edge
+        top: 50%;
+        bottom: auto;
+        transform: translateY(-50%);
+
+        @if $inline == "left" {
+            right: auto;
+            left: 100%;
+            border-color: transparent transparent transparent currentcolor;
+            border-width: $size 0 $size $size;
+            clip-path: inset(-3px -3px -3px 0);
+        } @else {
+            right: 100%;
+            left: auto;
+            border-color: transparent currentcolor transparent transparent;
+            border-width: $size $size $size 0;
+            clip-path: inset(-3px 0 -3px -3px);
+        }
+    }
+}
+
 .tooltip {
+    position: relative;
+    display: inline-flex;
+
+    // the first element in the default slot is the trigger
+    &.is-dashed > :first-child {
+        border-bottom: 1px dashed css.getVar("grey-light");
+        cursor: default;
+    }
+}
+
+// The content is a native popover and can be teleported out of the root element.
+// Oruga places it next to the trigger with the CSS `position-area` property
+// and sets a `data-position` attribute.
+.tooltip-content {
     @include css.register-vars(
         (
             "tooltip-arrow-size": #{vars.$tooltip-arrow-size},
@@ -12,151 +109,47 @@
             "tooltip-bg": #{vars.$tooltip-bg},
             "tooltip-border-radius": #{vars.$tooltip-border-radius},
             "tooltip-shadow": #{vars.$tooltip-shadow},
-            "tooltip-content-multiline-width":
-                #{vars.$tooltip-content-multiline-width},
+            "tooltip-arrow-shadow": #{vars.$tooltip-arrow-shadow},
             "tooltip-z": #{vars.$tooltip-z},
         )
     );
 
-    position: relative;
-    display: inline-flex;
+    $arrow-size: css.getVar("tooltip-arrow-size");
+    $arrow-margin: css.getVar("tooltip-arrow-margin");
 
-    .tooltip-trigger {
-        width: 100%;
-    }
+    // gap between trigger and content, on every side,
+    // so it is still correct when a position fallback flips the content
+    margin: calc($arrow-size + $arrow-margin);
+    overflow: visible;
+    border: none;
+    // `maxWidth` sets `white-space: wrap` inline, which overrides this
+    white-space: nowrap;
+    padding: 0.35rem 0.75rem;
+    font-size: 0.85rem;
+    font-weight: css.getVar("weight-normal");
+    color: css.getVar("tooltip-color");
+    background-color: css.getVar("tooltip-bg");
+    border-radius: css.getVar("tooltip-border-radius");
+    box-shadow: css.getVar("tooltip-shadow");
+    z-index: css.getVar("tooltip-z");
 
-    .tooltip-content {
-        position: absolute;
-        width: auto;
-        white-space: nowrap;
-        padding: 0.35rem 0.75rem;
-        font-size: 0.85rem;
-        font-weight: css.getVar("weight-normal");
-        color: css.getVar("tooltip-color");
-        background-color: css.getVar("tooltip-bg");
-        border-radius: css.getVar("tooltip-border-radius");
-        box-shadow: css.getVar("tooltip-shadow");
-        z-index: css.getVar("tooltip-z");
+    // fade in when the popover opens
+    transition: opacity css.getVar("speed") css.getVar("easing");
 
-        &::before {
-            position: absolute;
-            content: "";
-            pointer-events: none;
-            z-index: css.getVar("tooltip-z");
-        }
-
-        &.is-always {
-            opacity: 1;
-            visibility: visible;
-        }
-
-        &.is-multiline {
-            text-align: center;
-            white-space: normal;
-            width: css.getVar("tooltip-content-multiline-width");
-        }
-
-        // variables for the directions
-        $arrow-size: calc(
-            100% + css.getVar("tooltip-arrow-size") +
-                css.getVar("tooltip-arrow-margin")
-        );
-        $arrow-border: css.getVar("tooltip-arrow-size") solid
-            css.getVar("tooltip-bg");
-        $arrow-border-passive: css.getVar("tooltip-arrow-size") solid
-            transparent;
-
-        &.is-top {
-            top: auto;
-            right: auto;
-            bottom: $arrow-size;
-            left: 50%;
-            transform: translateX(-50%);
-
-            &::before {
-                top: 100%;
-                right: auto;
-                bottom: auto;
-                left: 50%;
-                transform: translateX(-50%);
-                border-top: $arrow-border;
-                border-right: $arrow-border-passive;
-                border-left: $arrow-border-passive;
-            }
-        }
-
-        &.is-bottom {
-            top: $arrow-size;
-            right: auto;
-            bottom: auto;
-            left: 50%;
-            transform: translateX(-50%);
-
-            &::before {
-                top: auto;
-                right: auto;
-                bottom: 100%;
-                left: 50%;
-                transform: translateX(-50%);
-                border-right: $arrow-border-passive;
-                border-bottom: $arrow-border;
-                border-left: $arrow-border-passive;
-            }
-        }
-
-        &.is-right {
-            top: 50%;
-            right: auto;
-            bottom: auto;
-            left: $arrow-size;
-            transform: translateY(-50%);
-
-            &:before {
-                top: 50%;
-                right: 100%;
-                bottom: auto;
-                left: auto;
-                transform: translateY(-50%);
-                border-top: $arrow-border-passive;
-                border-right: $arrow-border;
-                border-bottom: $arrow-border-passive;
-            }
-        }
-
-        &.is-left {
-            top: 50%;
-            right: $arrow-size;
-            bottom: auto;
-            left: auto;
-            transform: translateY(-50%);
-
-            &::before {
-                top: 50%;
-                right: auto;
-                bottom: auto;
-                left: 100%;
-                transform: translateY(-50%);
-                border-top: $arrow-border-passive;
-                border-bottom: $arrow-border-passive;
-                border-left: $arrow-border;
-            }
+    @starting-style {
+        &:popover-open {
+            opacity: 0;
         }
     }
 
-    &.is-dashed {
-        .tooltip-trigger {
-            border-bottom: 1px dashed css.getVar("grey-light");
-            cursor: default;
+    // position variants
+    @each $block, $inline in $_positions {
+        &#{_position-selector($block, $inline)} .tooltip-arrow {
+            @include _arrow-placement($block, $inline);
         }
     }
 
-    &.is-square {
-        .tooltip-content {
-            border-radius: 0;
-        }
-    }
-
-    // Modifiers
+    // color variants
     @each $name, $pair in vars.$tooltip-colors {
         $color: list.nth($pair, 1);
         $color-invert: null;
@@ -165,7 +158,7 @@
             $color-invert: list.nth($pair, 2);
         }
 
-        .is-#{$name} {
+        &.is-#{$name} {
             @include css.register-vars(
                 (
                     "tooltip-bg": #{$color},
@@ -195,24 +188,18 @@
             }
         }
     }
+}
 
-    &.is-teleported {
-        .tooltip-content {
-            &.is-top {
-                margin-top: calc(-1 * css.getVar("tooltip-arrow-size"));
-            }
+.tooltip-arrow {
+    position: absolute;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+    color: css.getVar("tooltip-bg");
+    border: css.getVar("tooltip-arrow-size") solid transparent;
+    filter: css.getVar("tooltip-arrow-shadow");
+}
 
-            &.is-bottom {
-                margin-top: css.getVar("tooltip-arrow-size");
-            }
-
-            &.is-right {
-                margin-left: css.getVar("tooltip-arrow-size");
-            }
-
-            &.is-left {
-                margin-left: calc(-1 * css.getVar("tooltip-arrow-size"));
-            }
-        }
-    }
+.tooltip.is-square .tooltip-content {
+    border-radius: 0;
 }
