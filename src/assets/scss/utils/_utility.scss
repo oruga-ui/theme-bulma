@@ -4,3 +4,11 @@
     width: 100%;
     bottom: 0;
 }
+
+.is-scroll-keep {
+    position: fixed;
+    width: 100%;
+    bottom: 0;
+    overflow-x: hidden;
+    overflow-y: scroll;
+}
