@@ -1,9 +1,23 @@
 <!doctype html>
-<html lang="en" class="theme-light">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" href="/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      // apply the stored color scheme before the first paint (see src/composables/colorScheme.ts)
+      try {
+        var scheme = localStorage.getItem("color-scheme");
+        var dark =
+          scheme === "dark" ||
+          (scheme !== "light" &&
+            matchMedia("(prefers-color-scheme: dark)").matches);
+        var root = document.documentElement;
+        root.classList.toggle("dark", dark);
+        if (scheme === "light" || scheme === "dark")
+          root.setAttribute("data-theme", scheme);
+      } catch (e) {}
+    </script>
     <title>Vite App</title>
   </head>
   <body>

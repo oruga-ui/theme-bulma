@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import components from "@/components";
 import { RouterLink, RouterView } from "vue-router";
+import ColorSchemeSwitch from "@/ColorSchemeSwitch.vue";
 </script>
 
 <template>
@@ -13,6 +14,8 @@ import { RouterLink, RouterView } from "vue-router";
                     alt="Logo Oruga Theme Bulma" />
                 <b>Oruga Bulma Theme</b>
             </RouterLink>
+
+            <ColorSchemeSwitch />
 
             <hr />
 
