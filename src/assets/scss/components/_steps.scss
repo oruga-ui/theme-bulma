@@ -190,11 +190,11 @@
         // Override marker color per step
         @each $name, $pair in vars.$steps-colors {
             $color: list.nth($pair, 1);
-            $color-invert: if(
-                list.length($pair) >= 2,
-                list.nth($pair, 2),
-                css.getVar("scheme-main")
-            );
+            $color-invert: css.getVar("scheme-main");
+
+            @if list.length($pair) >= 2 {
+                $color-invert: list.nth($pair, 2);
+            }
 
             &.is-#{$name} {
                 @include css.register-vars(
