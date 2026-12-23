@@ -4,6 +4,7 @@ import { isTrueish } from "@oruga-ui/oruga-next";
 const bulmaConfig: OrugaConfig = {
     override: true,
     scrollClipClass: "is-clipped",
+    scrollKeepClass: "is-scroll-keep",
     button: {
         rootClass: "button",
         sizeClass: "is-",
