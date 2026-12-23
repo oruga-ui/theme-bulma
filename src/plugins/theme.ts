@@ -3,6 +3,7 @@ import { isTrueish } from "@oruga-ui/oruga-next";
 
 const bulmaConfig: OrugaConfig = {
     override: true,
+    scrollClipClass: "is-clipped",
     button: {
         rootClass: "button",
         sizeClass: "is-",
@@ -289,6 +290,7 @@ const bulmaConfig: OrugaConfig = {
         thSortableClass: "is-sortable",
         thSortedClass: "is-current-sort",
         thSortIconClass: "sort-icon",
+        thSortPriorityClass: "sort-priority",
         thStickyClass: "is-sticky",
         tdStickyClass: "is-sticky",
         thCheckboxClass: "th-checkbox",
@@ -319,12 +321,9 @@ const bulmaConfig: OrugaConfig = {
     },
     tooltip: {
         rootClass: "tooltip",
-        triggerClass: "tooltip-trigger",
         contentClass: "tooltip-content",
-        alwaysClass: "is-always",
-        multilineClass: "is-multiline",
-        variantClass: "is-",
-        positionClass: "is-",
+        contentVariantClass: "is-",
+        arrowClass: "tooltip-arrow",
         teleportClass: "is-teleported",
     },
     popover: {
@@ -334,7 +333,6 @@ const bulmaConfig: OrugaConfig = {
         headerClass: "popover-header",
         bodyClass: "popover-body",
         closeClass: "popover-close",
-        scrollClipClass: "is-clipped",
     },
     tabs: {
         rootClass: "tabs-wrapper",
@@ -414,7 +412,6 @@ const bulmaConfig: OrugaConfig = {
         contentClass: "modal-content",
         closeClass: "modal-close is-large",
         fullScreenClass: "is-full-screen",
-        scrollClipClass: "is-clipped",
     },
     dialog: {
         rootClass: "dialog modal",
@@ -443,7 +440,6 @@ const bulmaConfig: OrugaConfig = {
             if (position === "center") return "is-justify-content-center";
             if (position === "right") return "is-justify-content-flex-end";
         },
-        scrollClipClass: "is-clipped",
     },
     sidebar: {
         rootClass: "sidebar",
@@ -456,7 +452,6 @@ const bulmaConfig: OrugaConfig = {
         fullwidthClass: "is-fullwidth",
         inlineClass: "is-inline",
         mobileClass: "is-",
-        scrollClipClass: "is-clipped",
     },
     listbox: {
         rootClass: "listbox panel",
@@ -479,7 +474,6 @@ const bulmaConfig: OrugaConfig = {
         iconClass: "icon",
         labelClass: "loading-label",
         rootClass: "loading",
-        scrollClipClass: "is-clipped",
     },
     tree: {
         rootClass: "tree menu",
@@ -493,6 +487,9 @@ const bulmaConfig: OrugaConfig = {
         itemSelectedClass: "is-active",
         itemDisabledClass: "is-disabled",
         subtreeClass: "submenu",
+        draggableClass: "is-draggable",
+        itemDraggingClass: "is-dragging",
+        itemDropTargetClass: "is-drop-target",
     },
     upload: {
         rootClass: "upload control",
