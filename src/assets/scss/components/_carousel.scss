@@ -40,10 +40,6 @@
         .carousel-item img {
             cursor: default;
         }
-
-        .carousel-indicator.has-background {
-            background: transparent;
-        }
     }
 
     .carousel-scene {
@@ -77,27 +73,6 @@
         display: flex;
         align-items: center;
         justify-content: center;
-
-        &.has-background {
-            background: css.getVar("carousel-indicator-background");
-        }
-
-        &.has-custom {
-            @include mixins.overflow-touch;
-
-            flex-wrap: nowrap;
-            justify-content: flex-start;
-            overflow: hidden;
-            overflow-x: auto;
-
-            &.is-small .indicator-item {
-                flex: 1 0 10%;
-            }
-
-            &.is-medium .indicator-item {
-                flex: 1 0 16.66667%;
-            }
-        }
 
         &.is-inside {
             position: absolute;

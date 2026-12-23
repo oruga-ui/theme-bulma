@@ -83,15 +83,6 @@
                 transform: scale(1.25);
             }
         }
-
-        &.has-indicator {
-            .slider-thumb {
-                padding: 16px 10px;
-                display: flex;
-                align-items: center;
-                width: auto;
-            }
-        }
     }
 
     &.slider-focus {

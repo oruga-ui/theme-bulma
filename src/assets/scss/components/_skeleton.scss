@@ -41,10 +41,6 @@
             content: "\00a0";
         }
 
-        + .skeleton-item {
-            margin-top: css.getVar("skeleton-margin-top");
-        }
-
         &:not(.is-animated) {
             animation-iteration-count: unset;
         }

@@ -143,10 +143,6 @@
                         ),
                 )
             );
-
-            .step-link {
-                cursor: default;
-            }
         }
 
         &.is-previous {
@@ -253,12 +249,6 @@
 
         &.is-transitioning {
             overflow: hidden;
-        }
-
-        .step-panel {
-            flex-shrink: 0;
-            flex-basis: auto;
-            text-align: center;
         }
     }
 
