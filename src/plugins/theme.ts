@@ -477,6 +477,7 @@ const bulmaConfig: OrugaConfig = {
         fullPageClass: "is-full-page",
         overlayClass: "loading-overlay",
         iconClass: "icon",
+        labelClass: "loading-label",
         rootClass: "loading",
         scrollClipClass: "is-clipped",
     },

@@ -43,8 +43,13 @@
             )
         );
 
-        position: absolute;
+        // stack above the overlay, but stay in the flow next to the label
+        position: relative;
         width: css.getVar("loading-icon-size");
         height: css.getVar("loading-icon-size");
+    }
+
+    .loading-label {
+        position: relative;
     }
 }
