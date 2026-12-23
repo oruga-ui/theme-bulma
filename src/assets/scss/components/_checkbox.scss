@@ -108,7 +108,11 @@
     // variant colors
     @each $name, $pair in vars.$checkbox-colors {
         $color: list.nth($pair, 1);
-        $color-invert: if(list.length($pair) >= 2, list.nth($pair, 2), null);
+        $color-invert: null;
+
+        @if list.length($pair) >= 2 {
+            $color-invert: list.nth($pair, 2);
+        }
 
         &.is-#{$name} {
             @include css.register-vars(
