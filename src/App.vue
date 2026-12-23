@@ -1,10 +1,7 @@
 <script setup lang="ts">
 import components from "@/components";
 import { RouterLink, RouterView } from "vue-router";
-import { useColorScheme, type ColorScheme } from "@/color-scheme";
-
-const { colorScheme } = useColorScheme();
-const schemes: ColorScheme[] = ["auto", "light", "dark"];
+import ColorSchemeSwitch from "@/ColorSchemeSwitch.vue";
 </script>
 
 <template>
@@ -18,17 +15,7 @@ const schemes: ColorScheme[] = ["auto", "light", "dark"];
                 <b>Oruga Bulma Theme</b>
             </RouterLink>
 
-            <div class="color-scheme" role="group" aria-label="Color scheme">
-                <button
-                    v-for="scheme in schemes"
-                    :key="scheme"
-                    type="button"
-                    :class="{ active: colorScheme === scheme }"
-                    :aria-pressed="colorScheme === scheme"
-                    @click="colorScheme = scheme">
-                    {{ scheme }}
-                </button>
-            </div>
+            <ColorSchemeSwitch />
 
             <hr />
 
@@ -94,32 +81,6 @@ const schemes: ColorScheme[] = ["auto", "light", "dark"];
         hr {
             width: 100%;
             margin-top: 0;
-        }
-
-        .color-scheme {
-            display: flex;
-            flex-shrink: 0;
-            margin-bottom: 0.75rem;
-            border: 1px solid var(--vp-c-divider);
-            border-radius: 6px;
-            overflow: hidden;
-
-            button {
-                flex: 1;
-                padding: 4px 0;
-                font-size: 0.85rem;
-                text-transform: capitalize;
-                color: var(--vp-c-text-2);
-                background: transparent;
-                border: 0;
-                cursor: pointer;
-
-                &.active {
-                    color: var(--vp-c-brand-1);
-                    background-color: var(--vp-c-bg-soft);
-                    font-weight: 600;
-                }
-            }
         }
 
         a {
