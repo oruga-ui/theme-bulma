@@ -86,7 +86,7 @@
         justify-content: flex-end;
     }
 
-    &:not(.is-toggle):not(.is-toggle-rounded):not(.is-pills) .tabs {
+    &:not(.is-toggle):not(.is-pills) .tabs {
         border-bottom-color: css.getVar("tabs-border-bottom-color");
         border-bottom-style: css.getVar("tabs-border-bottom-style");
         border-bottom-width: css.getVar("tabs-border-bottom-width");
@@ -141,8 +141,7 @@
         }
     }
 
-    &.is-toggle,
-    &.is-toggle-rounded {
+    &.is-toggle {
         .tab {
             border-color: var(--bulma-tabs-toggle-link-border-color);
             border-style: var(--bulma-tabs-toggle-link-border-style);
@@ -220,38 +219,7 @@
         }
     }
 
-    &.is-toggle-rounded {
-        .tab {
-            &:first-child {
-                @include mixins.ltr {
-                    border-bottom-left-radius: css.getVar("radius-rounded");
-                    border-top-left-radius: css.getVar("radius-rounded");
-                    padding-left: 1.25em;
-                }
-                @include mixins.rtl {
-                    border-bottom-right-radius: css.getVar("radius-rounded");
-                    border-top-right-radius: css.getVar("radius-rounded");
-                    padding-right: 1.25em;
-                }
-            }
-
-            &:last-child {
-                @include mixins.ltr {
-                    border-bottom-right-radius: css.getVar("radius-rounded");
-                    border-top-right-radius: css.getVar("radius-rounded");
-                    padding-right: 1.25em;
-                }
-                @include mixins.rtl {
-                    border-bottom-left-radius: css.getVar("radius-rounded");
-                    border-top-left-radius: css.getVar("radius-rounded");
-                    padding-left: 1.25em;
-                }
-            }
-        }
-    }
-
-    &.is-pills,
-    &.is-pills-rounded {
+    &.is-pills {
         @extend .is-toggle;
 
         .tab {
@@ -260,21 +228,12 @@
         }
     }
 
-    &.is-pills-rounded {
-        @extend .is-toggle-rounded;
-    }
-
     .tabs-content {
         position: relative;
         overflow: visible;
         display: flex;
         flex-direction: column;
         padding: 1rem;
-
-        .tab-panel {
-            flex-shrink: 0;
-            flex-basis: auto;
-        }
 
         &.is-transitioning {
             overflow: hidden;

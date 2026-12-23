@@ -85,10 +85,6 @@
             border-radius: css.getVar("control-radius");
         }
 
-        .button-previous {
-            order: 1;
-        }
-
         .button-next {
             order: 3;
         }
@@ -148,10 +144,6 @@
 
         &.is-today {
             border: css.getVar("datepicker-today-border");
-        }
-
-        &.is-week-number {
-            cursor: default;
         }
 
         &.is-selectable {
