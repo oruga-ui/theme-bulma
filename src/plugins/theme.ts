@@ -422,6 +422,7 @@ const bulmaConfig: OrugaConfig = {
         mobileClass: undefined,
         teleportClass: "is-teleported",
         fullscreenClass: "is-fullscreen",
+        sizeClass: "is-",
         backdropClass: undefined,
         contentClass: "modal-content modal-card",
         contentPositionClass: (position: string) => {

@@ -1,5 +1,6 @@
 @use "bulma/sass/components/modal"; // include modal component to extend from
 @use "bulma/sass/utilities/css-variables" as css;
+@use "../utils/variables" as vars;
 
 .dialog {
     // override browser default appearance
@@ -8,6 +9,13 @@
 
     &::backdrop {
         @extend .modal-background;
+    }
+
+    // size variants: set the width bulma uses for the modal card
+    @each $name, $width in vars.$dialog-sizes {
+        &.is-#{$name} {
+            @include css.register-var("modal-content-width", #{$width});
+        }
     }
 
     // inner classes
