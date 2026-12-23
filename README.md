@@ -41,6 +41,22 @@ createApp(App).use(Oruga, bulmaConfig).mount("#app");
 
 Please note, this package can be used without importing any other Oruga styling or theme.
 
+### Dark mode
+
+The theme builds on the dark mode of Bulma 1.x. By default it follows the system setting (`prefers-color-scheme`).
+
+To force a color scheme, set the `data-theme` attribute (or the `theme-light` / `theme-dark` class) on any element, usually the `<html>` element:
+
+```js
+// force dark mode
+document.documentElement.dataset.theme = "dark";
+
+// follow the system setting again
+delete document.documentElement.dataset.theme;
+```
+
+The theme styles use the Bulma CSS variables, so they follow the selected scheme. Values that are compiled from SASS variables are fixed at build time and do not change with the color scheme.
+
 ### Customization (SASS/SCSS)
 
 Bulma is a highly customizable CSS framework. From colors to typography, spacing and sizes, forms and layouts, all parts of Bulma can be customized by the user (see [Bulma Customization](https://bulma.io/documentation/customize/concepts/)).
