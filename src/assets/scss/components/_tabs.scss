@@ -141,6 +141,39 @@
         }
     }
 
+    &.is-boxed:not(.is-vertical) {
+        .tabs {
+            position: relative;
+            border-bottom-color: transparent !important;
+
+            &::after {
+                position: absolute;
+                right: 0;
+                bottom: 0;
+                left: 0;
+                border-bottom: css.getVar("tabs-border-bottom-width")
+                    css.getVar("tabs-border-bottom-style")
+                    css.getVar("tabs-border-bottom-color");
+                content: "";
+                pointer-events: none;
+            }
+        }
+
+        .tab.is-active {
+            position: relative;
+            z-index: 1;
+            border-bottom-color: css.getVar(
+                "tabs-boxed-link-active-background-color"
+            ) !important;
+
+            &:focus {
+                border-bottom-color: css.getVar(
+                    "tabs-boxed-link-focus-active-background-color"
+                ) !important;
+            }
+        }
+    }
+
     &.is-toggle {
         .tab {
             border-color: var(--bulma-tabs-toggle-link-border-color);
